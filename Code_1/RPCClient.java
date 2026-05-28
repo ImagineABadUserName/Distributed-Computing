@@ -4,18 +4,20 @@ import java.util.Scanner;
 public class RPCClient {
     public static void main(String[] args) {
         try {
-            // Look up the remote object from the registry
-            CalculatorInterface stub = (CalculatorInterface) Naming.lookup("rmi://localhost/ComputeService");
-            
+            // Look up the remote object from the RMI registry
+            HelloInterface stub = (HelloInterface) Naming.lookup("rmi://localhost/HelloService");
+
+            // Get user input
             Scanner sc = new Scanner(System.in);
-            System.out.println("Enter calculation (e.g., 2345 4332 *): ");
-            String input = sc.nextLine();
-            
-            // Invoke the remote method
-            String response = stub.compute(input);
-            
-            System.out.println("Server Response -> " + response);
-            
+            System.out.print("Enter your name: ");
+            String name = sc.nextLine();
+
+            // Call the remote method
+            String response = stub.sayHello(name);
+
+            // Print the response from the server
+            System.out.println("Response from Server: " + response);
+
         } catch (Exception e) {
             System.out.println("Client Error: " + e.getMessage());
         }
