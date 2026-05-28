@@ -17,7 +17,7 @@ public class RPCClient {
 
             // Print the response from the server
             System.out.println("Response from Server: " + response);
-
+            sc.close();
         } catch (Exception e) {
             System.out.println("Client Error: " + e.getMessage());
         }

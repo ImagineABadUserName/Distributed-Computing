@@ -11,6 +11,7 @@ public class MathClient {
             Scanner sc = new Scanner(System.in);
             System.out.print("Enter a number to calculate square and square root: ");
             double num = sc.nextDouble();
+            sc.close();
             
             // Calling remote methods
             double squareResult = mathStub.calculateSquare(num);
