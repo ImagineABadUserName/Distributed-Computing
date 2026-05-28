@@ -1,7 +1,7 @@
 import java.net.DatagramPacket;
 import java.net.InetAddress;
 import java.net.MulticastSocket;
-
+//
 public class MulticastReceiver {
     public static void main(String[] args) {
         String groupAddress = "230.0.0.0"; // Multicast group IP
